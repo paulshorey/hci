@@ -4,9 +4,8 @@ Reusable research blog and multimedia CMS built with Next.js, Payload, and Postg
 
 ## Workspace
 
-Prefer the primary local checkout when free; use a worktree when another task is
-using it. After merging a PR, return the primary checkout to `main` and run
-`git pull --ff-only` when free, leaving it clean.
+Use a new branch in a task worktree for every change. Open a ready PR whose
+description gives the next engineer the context, checks, and remaining work.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -45,13 +44,13 @@ Use the full graph for existing environments; never bootstrap an initialized one
 
 # Research and report
 
-If something goes wrong, stop the affected operation and report relevant findings, data, and logs.
-Redact secrets and private content.
-If unsure about something, research, search the web, find latest techniques and best practices.
+If something goes wrong, stop the affected operation and report the relevant findings,
+data, and logs. Redact secrets and private content.
+When unsure, research before deciding: search the web for current techniques and best practices.
 
 # Next steps
 
-Consider what was recently done, what's in progress, and how it contributes to the goal.
+Consider what was recently done, what is in progress, and how it serves the goal.
 Decide and recommend what to do next.
 
-# Goal: Publish reusable, source-backed research with rich multimedia
+**Goal:** Publish reusable, source-backed research with rich multimedia.
