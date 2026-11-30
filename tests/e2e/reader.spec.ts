@@ -119,3 +119,33 @@ test('two evidence carousels retain their positions during links and browser nav
   await expect(linkedPage.getByRole('heading', { name: 'Texture Detail' })).toBeVisible()
   await expect(linkedPage.getByRole('heading', { name: 'Shape Overview' })).toBeVisible()
 })
+
+test.describe('Consciousness essay', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('readers can open a chapter and return to its preview without JavaScript', async ({
+    page,
+  }) => {
+    await page.goto('/consciousness')
+    const essay = page.locator('main article')
+    await expect(essay.getByRole('heading', { level: 1 })).toHaveText(
+      'Heidegger in the age of artificial intelligence',
+    )
+    await expect(essay.locator('details')).toHaveCount(23)
+    await expect(essay.locator('details[open]')).toHaveCount(0)
+
+    const hammer = essay.locator('details').filter({
+      has: page.getByText('The hammer and the disappearing AI agent', { exact: true }),
+    })
+    const preview = hammer.getByText('A familiar tool can become part of how we think and act.')
+    await expect(preview).toBeVisible()
+    const control = hammer.locator('summary')
+    await control.focus()
+    await page.keyboard.press('Enter')
+    await expect(preview).toBeHidden()
+    await expect(hammer.getByText('Where does your mind end and the machine begin?')).toBeVisible()
+    await expect(hammer.getByRole('img')).toHaveJSProperty('naturalWidth', 750)
+    await page.keyboard.press('Space')
+    await expect(preview).toBeVisible()
+  })
+})
