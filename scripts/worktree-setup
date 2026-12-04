@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+CDPATH='' cd "$(dirname "$0")/.."
+pnpm install --frozen-lockfile
+exec pnpm setup:local
