@@ -25,7 +25,7 @@ pnpm seed
 ```
 
 For a task worktree, select the Node version in `.nvmrc` and run
-`./scripts/worktree-setup` to install its own workspace dependencies. Run
+`./scripts/worktree-setup` to install its workspace dependencies and generate a local `.env`. Run
 `pnpm test` there. The shared worktree helper runs this setup automatically.
 
 Run `pnpm dev` and `pnpm embeds:dev` in separate terminals. Open the site and CMS at `http://localhost:4500` and `/admin`; embeds use port 4501. Create the first administrator through Payload's first-user screen. The local seed creates three clearly illustrative entries and sample files, with no accounts or default passwords.
