@@ -24,6 +24,10 @@ pnpm db:migrate
 pnpm seed
 ```
 
+For a task worktree, select the Node version in `.nvmrc` and run
+`./scripts/worktree-setup` to install its own workspace dependencies. Run
+`pnpm test` there. The shared worktree helper runs this setup automatically.
+
 Run `pnpm dev` and `pnpm embeds:dev` in separate terminals. Open the site and CMS at `http://localhost:4500` and `/admin`; embeds use port 4501. Create the first administrator through Payload's first-user screen. The local seed creates three clearly illustrative entries and sample files, with no accounts or default passwords.
 
 The app and all database commands require project-specific `DB_HCI_URL`. A generic global `DATABASE_URL` is ignored. Keep actual connection strings and generated authentication secrets in ignored `.env` or the intended process environment. `setup:local` preserves an existing file. `HCI_TEST_DATABASE_URL` must point to a separate local disposable database ending in `_test`, with a role able to create databases.
